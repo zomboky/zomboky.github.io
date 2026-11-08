@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbiter 2024 : le guide du débutant</title>
+<meta name="description" content="Guide complet d'Orbiter 2024 pour grand débutant : installation, clavier, instruments, premier décollage, mise en orbite, retour sur Terre et amarrage à l'ISS.">
+<link rel="shortcut icon" type="image/x-icon" href="https://raw.githubusercontent.com/zomboky/zomboky.github.io/master/docs/assets/icons/ours.png">
+<link rel="stylesheet" href="conquete-spatiale/style.css">
+<link rel="stylesheet" href="orbiter-2024.css">
+</head>
+<body>
+<div class="page">
+
+<div class="bandeau">
+  <h1>ORBITER <span class="rouge">2024</span></h1>
+  <p class="sous-titre">Le guide du débutant complet &middot; du premier clic à la mise en orbite</p>
+  <span class="version">SOURCES : MANUEL OFFICIEL, TAG 2024 &middot; VÉRIFIÉ LE 08/11/2026</span>
+  <div class="filets"></div>
+</div>
+
+<div class="menu">
+  <a href="index.html">Accueil du site</a>
+  <span class="menu-ep">Le guide</span>
+  <a href="#decouvrir">I &middot; Découvrir</a>
+  <a href="#installer">II &middot; Installer</a>
+  <a href="#ecran">III &middot; L'écran</a>
+  <a href="#vol">IV &middot; Premier vol</a>
+  <a href="#progresser">V &middot; Progresser</a>
+  <a href="#annexes">VI &middot; Annexes</a>
+  <span class="menu-ep">Accès rapide</span>
+  <a href="#aide-memoire">Aide-mémoire</a>
+  <a href="#depannage">Dépannage</a>
+  <a href="#sources">Sources</a>
+  <span class="menu-ep">Sur ce site</span>
+  <a href="conquete-spatiale/index.html">NEW HORIZON</a>
+</div>
+
+<div class="bandeau-defilant">
+  <marquee behavior="scroll" direction="left" scrollamount="4">
+    ★ AUCUNE EXPÉRIENCE REQUISE ★ Orbiter est gratuit et open source ★ Clé en main : scénario Checklists\Quickstart ★ Perdu en vol ? Touche 5 du pavé numérique ★ Orbite visée : 200 km à environ 7800 m/s ★
+  </marquee>
+</div>
+
+<div class="ariane">Vous êtes ici : <a href="index.html">Accueil</a> &rsaquo; <b>Guide Orbiter 2024</b></div>
+
+<div class="contenu">
+
+<h2>Bienvenue, futur pilote</h2>
+
+<p>Ce guide part de zéro. Tu n'as jamais ouvert Orbiter, tu ne connais pas les termes, et c'est très bien. À la fin de la partie IV, tu auras fait décoller un vaisseau, atteint l'orbite et préparé ton retour sur Terre.</p>
+
+<div class="encadre">
+  <span class="titre">À quoi se fier dans ce guide</span>
+  Les touches, valeurs et procédures viennent du <b>manuel officiel au tag <code>2024</code></b>. La liste des scénarios et le contenu des archives ont été contrôlés directement sur la version publiée. Les conseils personnels sont signalés comme tels.<br><br>
+  <b>Limite :</b> ce guide n'a pas pu être rejoué dans le simulateur, car le serveur qui l'a préparé ne peut pas lancer Orbiter. Si une touche ne réagit pas comme prévu, l'aide intégrée (<kbd>Alt</kbd>+<kbd>F1</kbd>) fait foi.
+</div>
+
+<div class="encadre">
+  <span class="titre">À propos des images</span>
+  Chaque légende indique sa source. Les captures du manuel officiel d'Orbiter 2024 ne datent pas toutes forcément de cette version : le manuel contient lui-même une note demandant de mettre à jour ses images du Launchpad. Quelques vues viennent d'Orbiter 2016. Ton écran peut donc différer légèrement.
+</div>
+
+<div class="sommaire">
+  <span class="titre">Sommaire du guide</span>
+  <ol>
+    <li><a href="#decouvrir">Découvrir</a> : ce qu'est Orbiter, ce qu'il te faut</li>
+    <li><a href="#installer">Installer</a> : la bonne archive, le premier lancement</li>
+    <li><a href="#ecran">Comprendre l'écran</a> : Launchpad, cockpits, HUD, MFD, clavier</li>
+    <li><a href="#vol">Premier vol</a> : décollage, atterrissage, orbite, retour</li>
+    <li><a href="#progresser">Progresser</a> : les orbites sans maths, l'amarrage à l'ISS, la suite</li>
+    <li><a href="#annexes">Annexes</a> : erreurs fréquentes, dépannage, lexique, sources</li>
+  </ol>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="decouvrir">Partie I : découvrir Orbiter</h2>
+
+<h3>1. Orbiter, c'est quoi ?</h3>
+
+<figure class="fig-droite">
+  <img src="assets/images/orbiter/atlantis-decollage.jpg" width="860" height="538" loading="lazy" alt="La navette Atlantis décolle au-dessus du centre spatial Kennedy, avec la Terre en arrière-plan.">
+  <figcaption>La navette Atlantis au décollage. <span class="credit">Image d'ouverture du manuel officiel d'Orbiter 2024 (MIT).</span></figcaption>
+</figure>
+
+<p>Orbiter est un <b>simulateur de vol spatial gratuit</b> créé par Martin Schweiger en 2000. Depuis 2021, il est open source et maintenu par une communauté de passionnés.</p>
+
+<p>Son terrain de jeu est notre système solaire, avec le Soleil, ses planètes et de nombreuses lunes. Tout y obéit à la <b>mécanique de Newton</b>. Tu ne pilotes donc pas comme dans un film : pour rejoindre une station devant toi, foncer droit dessus ne marche pas.</p>
+
+<p>Le manuel le dit clairement : pas d'aliens à détruire, pas de marchandises à échanger, pas de missions imposées. <b>L'objectif, c'est toi qui le choisis.</b> Seuls les scénarios du dossier <code>Challenges</code> te donnent un score.</p>
+
+<p>Pas d'inquiétude pour les maths : les instruments font les calculs. Et comme le rappelle le manuel, si tu n'y arrives pas tout de suite, ce n'est que de la science des fusées.</p>
+
+<h3 style="clear:both">2. Fiche d'identité et matériel</h3>
+
+<div class="fiche">
+  <h4>Orbiter 2024</h4>
+  <dl>
+    <dt>Créateur</dt><dd>Martin Schweiger (2000), puis communauté open source (depuis 2021)</dd>
+    <dt>Sortie</dt><dd>31 décembre 2024, tag GitHub <code>2024</code></dd>
+    <dt>Version précédente</dt><dd>Orbiter 2016 (août 2016)</dd>
+    <dt>Prix</dt><dd>Gratuit</dd>
+    <dt>Licence</dt><dd>MIT ; moteur graphique D3D9Client sous LGPL</dd>
+    <dt>Système</dt><dd>Windows (récent de préférence)</dd>
+    <dt>Manette</dt><dd>Joystick facultatif ; le clavier et la souris suffisent</dd>
+  </dl>
+</div>
+
+<div class="tableau-wrap">
+<table class="tech">
+<caption>Configuration annoncée par le manuel</caption>
+<tr><th>Composant</th><th>Minimum</th><th>Recommandé</th></tr>
+<tr><td>Mémoire vive</td><td>500 Mo</td><td>2 Go</td></tr>
+<tr><td>Processeur</td><td>Double cœur</td><td>Non précisé</td></tr>
+<tr><td>Carte graphique</td><td>50 GFlops</td><td>100 GFlops</td></tr>
+<tr><td>Disque</td><td>5 Go libres</td><td>10 Go libres (80 Go avec les textures haute résolution)</td></tr>
+</table>
+</div>
+
+<p><b>Les nouveautés 2024 qui te concernent :</b></p>
+<ul>
+  <li>le moteur graphique <b>D3D9Client</b> est inclus, avec de meilleurs effets visuels et une meilleure fluidité ;</li>
+  <li>pour la première fois, Orbiter a du <b>son</b> de base grâce au module XRSound ;</li>
+  <li>le Delta-glider gagne un système de gestion thermique.</li>
+</ul>
+
+<div class="bilan">
+  <span class="titre">&gt; CE QUE TU SAIS MAINTENANT</span>
+  <ul>
+    <li>Orbiter est gratuit, réaliste et sans objectif imposé.</li>
+    <li>Il tourne sous Windows, et le clavier suffit.</li>
+  </ul>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="installer">Partie II : installer Orbiter</h2>
+
+<h3>3. Quelle archive télécharger ?</h3>
+
+<p>C'est le premier piège. La page de sortie propose plusieurs fichiers, et ils ne se valent pas.</p>
+
+<div class="tableau-wrap">
+<table class="tech">
+<caption>Contenu des archives de la version 2024, contrôlé le 08/11/2026</caption>
+<tr><th>Archive</th><th>Taille</th><th>Exécutables à la racine</th><th>Textures de la Terre (dossier Textures/Earth)</th><th>Pour toi ?</th></tr>
+<tr><td><b>Orbiter-2024.zip</b></td><td class="num">2,87 Go</td><td><code>Orbiter.exe</code> et <code>Orbiter_ng.exe</code></td><td>Oui, 1,17 Go</td><td class="ok">OUI</td></tr>
+<tr><td>Orbiter-x86.zip</td><td class="num">373 Mo</td><td><code>Orbiter.exe</code> et <code>Orbiter_ng.exe</code></td><td>Absentes</td><td class="ko">Non</td></tr>
+<tr><td>Orbiter-x64.zip</td><td class="num">373 Mo</td><td><code>Orbiter_ng.exe</code> seul</td><td>Absentes</td><td class="ko">Non</td></tr>
+</table>
+</div>
+
+<p>Prends <b><code>Orbiter-2024.zip</code></b>. C'est le lien donné dans les notes de version officielles : <a href="https://cdn.openorbiter.space/orbiter-releases/Orbiter-2024.zip">télécharger Orbiter-2024.zip (2,87 Go)</a>. Il prend 3,12 Go une fois décompressé. Tu peux contrôler ce lien sur la <a href="https://github.com/orbitersim/orbiter/releases/tag/2024">page de sortie GitHub</a>.</p>
+
+<p class="note">Sur la page des sorties, ignore « Orbiter development build » : c'est une préversion, pas la version stable.</p>
+
+<h3>4. Installer en 5 étapes</h3>
+
+<ol class="etapes">
+  <li><b>Crée un dossier neuf</b>, par exemple <code>C:\Orbiter</code>. Évite <code>Program Files</code>, où Windows impose des restrictions.</li>
+  <li><b>Ne décompresse jamais par-dessus une ancienne version d'Orbiter.</b> Plusieurs versions peuvent cohabiter dans des dossiers séparés.</li>
+  <li><b>Décompresse l'archive dans ce dossier</b> en conservant ses sous-dossiers. L'outil de Windows ou 7-Zip conviennent.</li>
+  <li><b>Vérifie le résultat :</b> tu dois voir <code>Orbiter.exe</code>, <code>Orbiter_ng.exe</code>, et les dossiers <code>Config</code>, <code>Meshes</code>, <code>Scenarios</code> et <code>Textures</code>.</li>
+  <li><b>Lance <code>Orbiter.exe</code></b> (icône de Delta-glider rouge). Le <i>Launchpad</i>, la fenêtre de démarrage, s'ouvre.</li>
+</ol>
+
+<div class="tableau-wrap">
+<table class="tech">
+<caption>Les deux lanceurs</caption>
+<tr><th>Fichier</th><th>Icône</th><th>Moteur graphique</th></tr>
+<tr><td><code>Orbiter.exe</code></td><td>Delta-glider rouge</td><td>Moteur intégré D3D7</td></tr>
+<tr><td><code>Orbiter_ng.exe</code></td><td>Delta-glider bleu</td><td>Moteur externe, dont le D3D9Client inclus, à choisir dans l'onglet <i>Video</i></td></tr>
+</table>
+</div>
+
+<p class="note">Conseil personnel : commence avec <code>Orbiter.exe</code> pour limiter les réglages. Essaie <code>Orbiter_ng.exe</code> et D3D9 une fois ton premier vol réussi.</p>
+
+<h3>5. Régler la vidéo avant le premier vol</h3>
+
+<figure class="fig-droite">
+  <img src="assets/images/orbiter/launchpad-video.png" width="430" height="379" loading="lazy" alt="Onglet Video du Launchpad : moteur graphique, périphérique 3D, plein écran ou fenêtre, largeur et hauteur.">
+  <figcaption>L'onglet <i>Video</i>. <span class="credit">Manuel officiel d'Orbiter 2024 (MIT).</span></figcaption>
+</figure>
+
+<p>Le manuel insiste : vérifie les options vidéo avant ton premier lancement. Ouvre l'onglet <b>Video</b> sur la gauche du Launchpad, puis :</p>
+<ul>
+  <li><b>3D Device</b> : choisis un périphérique matériel comme <i>Direct3D T&amp;L HAL</i>. Les périphériques logiciels comme <i>RGB Emulation</i> rament ou ne fonctionnent pas.</li>
+  <li><b>Always enumerate devices</b> : coche cette case si tes périphériques ou tes résolutions n'apparaissent pas correctement.</li>
+  <li><b>Window</b> ou <b>Full Screen</b> : une grande fenêtre peut réduire les performances.</li>
+</ul>
+<p class="note">Conseil personnel : commence en mode fenêtre, plus simple pour lire ce guide à côté.</p>
+
+<h3 id="sans-son" style="clear:both">6. Activer le son (facultatif)</h3>
+<p>Le son est fourni par le module <b>XRSound</b>. Pour l'activer, ouvre l'onglet <b>Modules</b> du Launchpad et coche sa case. N'active que les modules utiles, car ils peuvent peser sur les performances même en arrière-plan.</p>
+
+<div class="bilan">
+  <span class="titre">&gt; CE QUE TU SAIS MAINTENANT</span>
+  <ul>
+    <li>Télécharger la bonne archive et l'installer sans piège.</li>
+    <li>Ouvrir le Launchpad et régler la vidéo.</li>
+  </ul>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="ecran">Partie III : comprendre l'écran</h2>
+
+<h3>7. Le Launchpad</h3>
+
+<figure class="fig-droite">
+  <img src="assets/images/orbiter/launchpad.png" width="560" height="711" loading="lazy" alt="Launchpad d'Orbiter : onglets à gauche, liste des scénarios au centre, boutons Launch Orbiter, Help et Exit en bas.">
+  <figcaption>Le Launchpad, avec le build du 25 sept. 2024 visible en haut à droite. <span class="credit">Manuel officiel d'Orbiter 2024 (MIT).</span></figcaption>
+</figure>
+
+<p>Le Launchpad est ta salle d'attente : tout se prépare ici. Un <b>scénario</b> est une situation de départ : date, position des vaisseaux, vitesses et réglages.</p>
+<ul>
+  <li><b>Scenarios</b> : choisis une situation de départ. Clique dessus pour lire sa description, double-clique pour la lancer.</li>
+  <li><b>Options</b> : réglages visuels, physiques et instruments.</li>
+  <li><b>Modules</b> : extensions, dont XRSound.</li>
+  <li><b>Video</b> : moteur graphique et résolution.</li>
+  <li><b>Launch Orbiter</b> : démarre le scénario choisi.</li>
+</ul>
+
+<p><b>Dossiers et scénarios à retenir :</b></p>
+<ul>
+  <li><code>(Current state)</code> : reprend là où tu as quitté. Il est recréé à chaque sortie.</li>
+  <li><code>Checklists</code> : les vols guidés. <b>Ton point de départ.</b></li>
+  <li><code>Tutorials</code> : des vols préenregistrés et commentés à l'écran.</li>
+  <li><code>2024 Edition</code> : une vitrine de la version, à commencer par <code># Welcome to Orbiter 2024</code>.</li>
+  <li><code>Quicksave</code> : tes sauvegardes faites avec <kbd>Ctrl</kbd>+<kbd>S</kbd>.</li>
+</ul>
+
+<div class="alerte" style="clear:both">
+  <span class="titre">Attention aux sauvegardes rapides</span>
+  Leur compteur repart de zéro à chaque lancement. Copie ailleurs celles que tu veux garder. Pour conserver ton état après une sortie, utilise plutôt <b>Save current...</b> dans le Launchpad.
+</div>
+
+<h3>8. Les trois vues de cockpit</h3>
+
+<figure>
+  <img src="assets/images/orbiter/cockpits-comparaison.jpg" width="900" height="225" loading="lazy" alt="Trois vues du Delta-glider côte à côte : glass cockpit, panneau 2D et cockpit virtuel en 3D.">
+  <figcaption>De gauche à droite : glass cockpit, panneau 2D et cockpit virtuel. <span class="credit">Manuel officiel d'Orbiter 2024 (MIT).</span></figcaption>
+</figure>
+
+<p><kbd>F1</kbd> alterne entre le cockpit et la vue extérieure. <kbd>F8</kbd> change de vue de cockpit :</p>
+<ul>
+  <li><b>Glass cockpit</b> : l'affichage générique, disponible sur tous les vaisseaux. Il montre le HUD et deux écrans sur le paysage.</li>
+  <li><b>Panneau 2D</b> : le tableau de bord du vaisseau, à plat. Les flèches du curseur le font défiler, et <kbd>↑</kbd> dégage la vue.</li>
+  <li><b>Cockpit virtuel</b> : l'habitacle en 3D. <kbd>Alt</kbd>+flèches oriente le regard, et <kbd>Home</kbd> le recentre.</li>
+</ul>
+
+<h3>9. Le HUD, la vitre tête haute</h3>
+
+<p>Le HUD projette les infos de vol devant toi, sans baisser les yeux. <kbd>H</kbd> change son mode. Trois modes comptent :</p>
+
+<div class="galerie">
+  <figure>
+    <a class="agrandir" href="assets/images/orbiter/hud-surface.jpg"><img src="assets/images/orbiter/hud-surface.jpg" width="760" height="547" loading="lazy" alt="HUD en mode Surface, annoté : vitesse, cap, altitude, échelle de tangage et marqueur de trajectoire."></a>
+    <figcaption><b>Surface</b> : près du sol. <span class="credit">Manuel officiel (MIT).</span></figcaption>
+  </figure>
+  <figure>
+    <a class="agrandir" href="assets/images/orbiter/hud-orbite.jpg"><img src="assets/images/orbiter/hud-orbite.jpg" width="760" height="547" loading="lazy" alt="HUD en mode Orbite, annoté : vitesse orbitale, marqueur prograde et plan de l'orbite."></a>
+    <figcaption><b>Orbit</b> : en orbite. <span class="credit">Manuel officiel (MIT).</span></figcaption>
+  </figure>
+  <figure>
+    <a class="agrandir" href="assets/images/orbiter/hud-amarrage.jpg"><img src="assets/images/orbiter/hud-amarrage.jpg" width="760" height="647" loading="lazy" alt="HUD en mode Amarrage, annoté : vitesse relative, cible et portes d'approche."></a>
+    <figcaption><b>Docking</b> : pour l'amarrage. <span class="credit">Manuel officiel (MIT).</span></figcaption>
+  </figure>
+</div>
+
+<p class="note">Clique sur une image annotée pour l'agrandir. Les annotations du manuel sont en anglais : <i>airspeed</i> = vitesse air, <i>altitude</i> = altitude, <i>compass ribbon</i> = ruban de cap, <i>pitch ladder</i> = échelle de tangage, <i>flight path marker</i> = marqueur de trajectoire, <i>prograde marker</i> = marqueur prograde.</p>
+
+<p>Le repère essentiel est le <b>marqueur de trajectoire ⊕</b> : il montre où tu vas vraiment, ce qui n'est pas toujours là où pointe ton nez.</p>
+
+<h3>10. Les MFD, tes écrans de bord</h3>
+
+<figure class="fig-droite" style="width:min(240px,42%)">
+  <img src="assets/images/orbiter/mfd-selection.png" width="280" height="245" loading="lazy" alt="Page de sélection d'un MFD listant les modes Orbit, Surface, Map, HSI, VOR/VTOL, Docking, Align Planes, Sync Orbit, Transfer, COM/NAV et Terminal.">
+  <figcaption>Sélection d'un mode. <span class="credit">Manuel officiel (MIT).</span></figcaption>
+</figure>
+
+<p>Les <b>MFD</b> (<i>multifunctional displays</i>) sont les deux écrans carrés du tableau de bord. Chacun affiche le mode que tu veux, et tous les vaisseaux les utilisent de la même façon.</p>
+<ul>
+  <li><b>À la souris :</b> clique sur <code>SEL</code>, puis sur le bouton à côté du mode voulu. <code>MNU</code> explique les boutons.</li>
+  <li><b>Au clavier :</b> la touche <kbd>Maj</kbd> <b>gauche</b> commande le MFD gauche, la <kbd>Maj</kbd> <b>droite</b> le MFD droit. <kbd>Maj</kbd>+<kbd>F1</kbd> ouvre la sélection, puis <kbd>Maj</kbd>+lettre choisit le mode.</li>
+</ul>
+
+<div class="tableau-wrap" style="clear:both">
+<table class="tech">
+<caption>Les modes MFD utiles à un débutant</caption>
+<tr><th>Mode</th><th>Touche après <kbd>Maj</kbd>+<kbd>F1</kbd></th><th>Sert à</th></tr>
+<tr><td><b>Surface</b></td><td><kbd>Maj</kbd>+<kbd>S</kbd></td><td>Vitesse, altitude et assiette près du sol</td></tr>
+<tr><td><b>HSI</b></td><td><kbd>Maj</kbd>+<kbd>H</kbd></td><td>Suivre un cap, se poser aux instruments</td></tr>
+<tr><td><b>Map</b></td><td><kbd>Maj</kbd>+<kbd>M</kbd></td><td>Voir ta position et ta trace au sol</td></tr>
+<tr><td><b>Orbit</b></td><td><kbd>Maj</kbd>+<kbd>O</kbd></td><td>Voir la forme de ton orbite. Le plus important</td></tr>
+<tr><td><b>Align Planes</b></td><td><kbd>Maj</kbd>+<kbd>A</kbd></td><td>Aligner ton plan d'orbite sur celui d'une cible</td></tr>
+<tr><td><b>Sync Orbit</b></td><td><kbd>Maj</kbd>+<kbd>Y</kbd></td><td>Arriver au bon endroit en même temps que la cible</td></tr>
+<tr><td><b>COM/NAV</b></td><td><kbd>Maj</kbd>+<kbd>C</kbd></td><td>Régler les radios de navigation</td></tr>
+<tr><td><b>Docking</b></td><td><kbd>Maj</kbd>+<kbd>D</kbd></td><td>Guider l'approche finale d'un amarrage</td></tr>
+</table>
+</div>
+
+<div class="galerie">
+  <figure>
+    <a class="agrandir" href="assets/images/orbiter/mfd-surface.jpg"><img src="assets/images/orbiter/mfd-surface.jpg" width="760" height="426" loading="lazy" alt="MFD Surface annoté : vitesse, cap, altitude, angle d'attaque et accélérations."></a>
+    <figcaption>MFD <b>Surface</b>, annoté. <span class="credit">Manuel officiel (MIT).</span></figcaption>
+  </figure>
+  <figure>
+    <a class="agrandir" href="assets/images/orbiter/mfd-orbite.jpg"><img src="assets/images/orbiter/mfd-orbite.jpg" width="760" height="361" loading="lazy" alt="MFD Orbit annoté : planète, orbite du vaisseau, orbite de la cible, apoapside et périapside."></a>
+    <figcaption>MFD <b>Orbit</b>, annoté. <span class="credit">Manuel officiel (MIT).</span></figcaption>
+  </figure>
+</div>
+
+<p><b>Dans le MFD Orbit</b>, ton orbite est en vert et la surface de la planète est un cercle gris. Quatre valeurs suffisent pour commencer :</p>
+<ul>
+  <li><code>ApA</code> : altitude du point le plus haut (apoapside) ;</li>
+  <li><code>PeA</code> : altitude du point le plus bas (périapside) ;</li>
+  <li><code>Ecc</code> : l'excentricité. Plus elle s'approche de 0, plus l'orbite est circulaire ;</li>
+  <li><code>Vel</code> : ta vitesse orbitale.</li>
+</ul>
+<p>Le bouton <code>DST</code> remplace <code>ApR</code> et <code>PeR</code> (distances depuis le centre de la planète) par <code>ApA</code> et <code>PeA</code>, bien plus parlants.</p>
+
+<h3>11. Le clavier et le pavé numérique</h3>
+
+<div class="alerte">
+  <span class="titre">Le pavé numérique est central</span>
+  Les touches de pilotage sont sur le <b>pavé numérique</b>, marquées ici <kbd class="num">en jaune</kbd>. Sur un portable sans pavé, tu peux remapper les touches dans <code>keymap.cfg</code>, à la racine d'Orbiter, ou utiliser un petit pavé USB (conseil personnel).
+</div>
+
+<figure>
+  <img src="assets/images/orbiter/clavier-reference.png" width="536" height="148" loading="lazy" alt="Clavier QWERTY de référence du manuel, avec le pavé des flèches et le pavé numérique surlignés.">
+  <figcaption>Le clavier de référence du manuel. <span class="credit">Manuel officiel d'Orbiter 2024 (MIT).</span></figcaption>
+</figure>
+
+<h4>Si ton clavier est en AZERTY</h4>
+<p>Le manuel précise que seule <b>la position physique</b> de la touche compte, pas ce qui est écrit dessus. Sur un AZERTY, cela donne ceci :</p>
+
+<div class="tableau-wrap">
+<table class="tech">
+<caption>Touches qui changent en AZERTY français</caption>
+<tr><th>Touche du manuel</th><th>Sur AZERTY</th><th>Fonction</th></tr>
+<tr><td><kbd>[</kbd></td><td><kbd>^</kbd></td><td>Prograde</td></tr>
+<tr><td><kbd>]</kbd></td><td><kbd>$</kbd></td><td>Rétrograde</td></tr>
+<tr><td><kbd>;</kbd></td><td><kbd>M</kbd></td><td>Normal à l'orbite</td></tr>
+<tr><td><kbd>'</kbd></td><td><kbd>Ù</kbd></td><td>Antinormal à l'orbite</td></tr>
+<tr><td><kbd>,</kbd> et <kbd>.</kbd></td><td><kbd>;</kbd> et <kbd>:</kbd></td><td>Freins de roues gauche et droit</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Q</kbd></td><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>Quitter vers le Launchpad</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>M</kbd></td><td><kbd>Ctrl</kbd>+<kbd>,</kbd></td><td>Carte</td></tr>
+<tr><td><kbd>A</kbd></td><td><kbd>Q</kbd></td><td>Maintien d'altitude</td></tr>
+<tr><td><kbd>Z</kbd></td><td><kbd>W</kbd></td><td>Zoom avant</td></tr>
+<tr><td><kbd>Maj</kbd>+<kbd>A</kbd></td><td><kbd>Maj</kbd>+<kbd>Q</kbd></td><td>MFD : Align Planes (sur la page de sélection)</td></tr>
+<tr><td><kbd>Maj</kbd>+<kbd>M</kbd></td><td><kbd>Maj</kbd>+<kbd>,</kbd></td><td>MFD : Map (sur la page de sélection)</td></tr>
+</table>
+</div>
+<p class="note">Ce tableau est déduit de la règle du manuel et de la disposition AZERTY standard. Il n'a pas été testé sur un vrai clavier AZERTY. En cas de doute, utilise la souris sur les boutons du cockpit.</p>
+
+<div id="aide-memoire">
+<h4>Aide-mémoire à garder sous les yeux</h4>
+
+<div class="memo">
+  <table class="tech">
+    <caption>Piloter (pavé numérique)</caption>
+    <tr><td><kbd class="num">+</kbd></td><td>Moteurs principaux à 100 %, tant que la touche est enfoncée</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd class="num">+</kbd> / <kbd>Ctrl</kbd>+<kbd class="num">-</kbd></td><td>Monter ou baisser la poussée réglée</td></tr>
+    <tr><td><kbd class="num">*</kbd></td><td>Couper les moteurs principaux et rétro</td></tr>
+    <tr><td><kbd class="num">2</kbd> / <kbd class="num">8</kbd></td><td>Tangage</td></tr>
+    <tr><td><kbd class="num">1</kbd> / <kbd class="num">3</kbd></td><td>Lacet</td></tr>
+    <tr><td><kbd class="num">4</kbd> / <kbd class="num">6</kbd></td><td>Roulis</td></tr>
+    <tr><td><kbd class="num">5</kbd></td><td><b>Stopper la rotation</b> (killrot)</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd class="num">/</kbd></td><td>Activer ou couper le RCS</td></tr>
+    <tr><td><kbd class="num">/</kbd></td><td>RCS : rotation ou translation</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+touche de pilotage</td><td>Propulseurs d'attitude à 10 %, pour les corrections fines</td></tr>
+  </table>
+  <table class="tech">
+    <caption>Vaisseau, vues et temps</caption>
+    <tr><td><kbd>G</kbd></td><td>Train d'atterrissage</td></tr>
+    <tr><td><kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>B</kbd></td><td>Sortir ou rentrer les aérofreins</td></tr>
+    <tr><td><kbd>[</kbd> / <kbd>]</kbd></td><td>Pilote auto : prograde / rétrograde</td></tr>
+    <tr><td><kbd>L</kbd></td><td>Pilote auto : garder le vaisseau à l'horizontale</td></tr>
+    <tr><td><kbd>H</kbd></td><td>Mode du HUD</td></tr>
+    <tr><td><kbd>F1</kbd> / <kbd>F8</kbd></td><td>Cockpit ou extérieur / type de cockpit</td></tr>
+    <tr><td><kbd>T</kbd> / <kbd>R</kbd></td><td>Temps × 10 / temps ÷ 10</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Pause</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Sauvegarde rapide</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>F1</kbd></td><td>Aide intégrée</td></tr>
+    <tr><td><kbd>F4</kbd></td><td>Menu principal</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Q</kbd></td><td>Revenir au Launchpad</td></tr>
+  </table>
+</div>
+<p style="margin-top:8px"><button class="bouton-imprimer" type="button" id="imprimer-memo">Imprimer l'aide-mémoire</button></p>
+</div>
+
+<h4>Le temps accéléré</h4>
+<figure class="fig-droite" style="width:min(220px,42%)">
+  <img src="assets/images/orbiter/acceleration-temps.png" width="271" height="193" loading="lazy" alt="Fenêtre d'accélération du temps avec des boutons de 0,1x à 1000x et un curseur.">
+  <figcaption>La fenêtre <kbd>Ctrl</kbd>+<kbd>F2</kbd>. <span class="credit">Manuel officiel (MIT).</span></figcaption>
+</figure>
+<p>Une orbite basse dure environ 90 minutes : tu n'attendras pas en temps réel. <kbd>T</kbd> multiplie la vitesse par 10, jusqu'à ×100 000. <kbd>R</kbd> la divise par 10, jusqu'à ×0,1.</p>
+<div class="alerte">
+  <span class="titre">Reviens en temps réel avant d'agir</span>
+  Ne manœuvre pas en temps accéléré. Un tutoriel de l'OrbiterWiki prévient que les pilotes automatiques ne supportent pas plus de ×10.
+</div>
+
+<div class="bilan" style="clear:both">
+  <span class="titre">&gt; CE QUE TU SAIS MAINTENANT</span>
+  <ul>
+    <li>Choisir un scénario et changer de vue.</li>
+    <li>Lire le HUD et changer le mode d'un MFD.</li>
+    <li>Trouver les touches, même en AZERTY.</li>
+  </ul>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="vol">Partie IV : ton premier vol, pas à pas</h2>
+
+<p>Ce vol suit le <i>Quickstart</i> du manuel. Ton vaisseau est le <b>Delta-glider</b>, que le manuel présente comme idéal pour le pilote novice : grosse poussée, consommation très faible, et il se pilote comme un avion dans l'air.</p>
+
+<div class="encadre">
+  <span class="titre">Avant de décoller</span>
+  Rien ne casse pour de bon ici. Si tu rates, tu relances le scénario. Sauvegarde souvent avec <kbd>Ctrl</kbd>+<kbd>S</kbd>. En vol, <kbd>Alt</kbd>+<kbd>F1</kbd> affiche aussi ces instructions à l'écran, en anglais.
+</div>
+
+<h3>12. Démarrer et te repérer</h3>
+
+<ol class="etapes">
+  <li>Dans le Launchpad, onglet <b>Scenarios</b>, ouvre <code>Checklists</code>, choisis <code>Quickstart</code>, puis clique sur <b>Launch Orbiter</b>.</li>
+  <li>Le chargement peut prendre un moment. Tu arrives sur la <b>piste 33 du Shuttle Landing Facility</b> du centre spatial Kennedy, en vue extérieure.</li>
+  <li>Fais tourner la caméra avec <kbd>Ctrl</kbd>+flèches, ou en glissant avec le clic droit.</li>
+  <li>Entre dans le cockpit avec <kbd>F1</kbd>, puis appuie deux fois sur <kbd>F8</kbd> pour passer au <b>panneau 2D</b>. Appuie sur <kbd>↑</kbd> pour faire défiler le panneau et voir la piste.</li>
+  <li>Passe le MFD gauche en <b>Surface</b> : <kbd>Maj</kbd> gauche+<kbd>F1</kbd>, puis <kbd>Maj</kbd> gauche+<kbd>S</kbd>.</li>
+  <li>Passe le MFD droit en <b>HSI</b> : <kbd>Maj</kbd> droite+<kbd>F1</kbd>, puis <kbd>Maj</kbd> droite+<kbd>H</kbd>.</li>
+</ol>
+
+<figure>
+  <img src="assets/images/orbiter/quickstart-piste.jpg" width="860" height="452" loading="lazy" alt="Vue depuis le cockpit du Delta-glider aligné sur la piste, avec les MFD Surface et HSI allumés.">
+  <figcaption>Prêt au décollage : Surface à gauche, HSI à droite. <span class="credit">Manuel officiel d'Orbiter 2024 (MIT).</span></figcaption>
+</figure>
+
+<h3>13. Décoller</h3>
+
+<ol class="etapes">
+  <li>Mets les gaz à fond : pousse à la souris les curseurs <b>Main</b>, à gauche du panneau, en cliquant <b>entre les deux</b> pour les monter ensemble. Avec un seul moteur, tu finis dans le fossé.</li>
+  <li>Surveille la vitesse dans le cadre vert en haut à gauche du HUD, ou sur le MFD Surface.</li>
+  <li>À <b>150 m/s</b>, maintiens <kbd class="num">2</kbd> pour lever le nez, ou tire le joystick.</li>
+  <li>Une fois en l'air, rentre le train avec <kbd>G</kbd>.</li>
+</ol>
+
+<figure>
+  <img src="assets/images/orbiter/quickstart-decollage.jpg" width="860" height="468" loading="lazy" alt="Le Delta-glider rouge et blanc s'élève au-dessus de la piste, avec le bâtiment d'assemblage du centre Kennedy en arrière-plan.">
+  <figcaption>Décollage depuis Kennedy. <span class="credit">Manuel officiel d'Orbiter 2024 (MIT).</span></figcaption>
+</figure>
+
+<h3>14. Voler, puis te poser</h3>
+
+<p>Prends le temps de jouer. Dans la basse atmosphère, le Delta-glider se comporte comme un avion : <kbd class="num">2</kbd>/<kbd class="num">8</kbd> pour le tangage, <kbd class="num">1</kbd>/<kbd class="num">3</kbd> pour le lacet, <kbd class="num">4</kbd>/<kbd class="num">6</kbd> pour le roulis.</p>
+
+<ol class="etapes">
+  <li>Reviens vers le sud de la piste 33 et aligne-toi. Le HSI t'aide à garder l'axe et la pente.</li>
+  <li>Réduis la poussée et sors les aérofreins avec <kbd>B</kbd> pour ralentir.</li>
+  <li>Sors le train avec <kbd>G</kbd> <b>sous 300 m/s</b>.</li>
+  <li>Après le toucher, sous <b>150 m/s</b>, freine en appuyant ensemble sur <kbd>,</kbd> et <kbd>.</kbd> jusqu'à l'arrêt complet. En AZERTY : <kbd>;</kbd> et <kbd>:</kbd>.</li>
+</ol>
+
+<p class="note">Le manuel propose cet atterrissage avant le vol spatial. Le Quickstart traite ensuite l'orbite comme un nouveau décollage : relance le scénario pour repartir de la piste.</p>
+
+<h3>15. Monter en orbite</h3>
+
+<p>C'est le grand moment. Voici le profil complet, puis le détail :</p>
+
+<div class="schema">
+<svg viewBox="0 0 640 250" role="img" aria-label="Profil d'ascension en six étapes, de la piste jusqu'à la poussée finale à l'apoapside. Schéma sans échelle.">
+  <rect width="640" height="250" fill="#000018"/>
+  <path d="M0 215 H640 V250 H0 Z" fill="#163a16"/>
+  <path d="M30 215 L90 215 C130 180 165 130 235 88 C300 56 385 42 470 36 C520 33 570 32 610 32" fill="none" stroke="#00ff00" stroke-width="2.5"/>
+  <path d="M470 36 C520 33 570 32 610 32" fill="none" stroke="#00ff00" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <g font-family="Courier New, monospace" font-weight="bold" font-size="13" text-anchor="middle">
+    <circle cx="90" cy="215" r="11" fill="#ffff00"/><text x="90" y="220" fill="#000">1</text>
+    <circle cx="150" cy="148" r="11" fill="#ffff00"/><text x="150" y="153" fill="#000">2</text>
+    <circle cx="235" cy="88" r="11" fill="#ffff00"/><text x="235" y="93" fill="#000">3</text>
+    <circle cx="345" cy="49" r="11" fill="#ffff00"/><text x="345" y="54" fill="#000">4</text>
+    <circle cx="470" cy="36" r="11" fill="#ffff00"/><text x="470" y="41" fill="#000">5</text>
+    <circle cx="610" cy="32" r="11" fill="#ff3300"/><text x="610" y="37" fill="#fff">6</text>
+  </g>
+  <text x="600" y="236" font-family="Arial, sans-serif" font-size="12" fill="#fff" text-anchor="end">Terre : sans échelle</text>
+  <text x="540" y="62" font-family="Arial, sans-serif" font-size="12" fill="#fff" text-anchor="middle">moteurs coupés, ~45 min</text>
+</svg>
+<ol class="legende-num">
+  <li>Décollage à 150 m/s, cap à l'est.</li>
+  <li>Montée à 50°.</li>
+  <li>Vers 40 km, le nez tombe : active le RCS.</li>
+  <li>Nez à environ 20°, pour gagner de la vitesse horizontale.</li>
+  <li>ApA à 200 km : coupe les moteurs.</li>
+  <li>À l'apoapside : prograde, poussée, orbite circulaire.</li>
+</ol>
+<p class="legende">Schéma de principe tiré des étapes du Quickstart. Les distances ne sont pas à l'échelle.</p>
+</div>
+
+<ol class="etapes">
+  <li><b>Décolle</b> comme avant, puis tourne vers <b>l'est</b> : le ruban de cap en haut du HUD t'y aide. Monte à <b>50° de tangage</b>.</li>
+  <li><b>Vers 40 km d'altitude</b>, le nez tombe même si tu tires : l'air est trop rare pour tes gouvernes. C'est normal. Avant que ta trajectoire descende trop, active le <b>RCS</b>, tes petits propulseurs d'attitude, avec <kbd>Ctrl</kbd>+<kbd class="num">/</kbd>.</li>
+  <li>Les touches restent les mêmes, mais la rotation continue tant qu'une force opposée ne l'arrête pas. <b>Si tu perds le contrôle, appuie sur <kbd class="num">5</kbd>.</b></li>
+  <li>Descends le nez à environ <b>20°</b>. Le marqueur ⊕ doit rester <b>au-dessus de 0°</b>.</li>
+  <li>Passe un MFD en <b>Orbit</b> (<kbd>Maj</kbd>+<kbd>F1</kbd>, puis <kbd>Maj</kbd>+<kbd>O</kbd>). Clique sur <code>PRJ</code> jusqu'à lire <code>Prj SHP</code> en haut à droite, puis sur <code>DST</code> pour afficher <code>ApA</code> et <code>PeA</code>.</li>
+  <li>Tu vois une ellipse verte très allongée, surtout <b>sous</b> la surface : tu n'es pas encore en orbite. Elle grandit à mesure que tu accélères.</li>
+  <li>Quand <code>ApA</code> atteint environ <b>200k</b> (200 km), <b>coupe les moteurs</b> avec <kbd class="num">*</kbd>, même si l'ellipse passe encore sous la surface.</li>
+  <li>Passe le HUD en mode orbite : bouton <code>OBT</code> en haut à gauche du panneau, ou <kbd>H</kbd>.</li>
+  <li>Attends l'apoapside, environ 45 minutes plus loin. <code>ApT</code> donne le temps restant. Accélère avec <kbd>T</kbd>, puis reviens avec <kbd>R</kbd> avant l'arrivée.</li>
+  <li>À l'apoapside, appuie sur le bouton <code>PRO-G</code> en haut à droite du panneau, ou sur <kbd>[</kbd>. Le vaisseau s'oriente seul dans le sens du déplacement. Attends que ⊕ soit centré.</li>
+  <li><b>Rallume les moteurs.</b> Surveille <code>Ecc</code>, qui baisse, et <code>PeA</code>, qui remonte vers <code>ApA</code>.</li>
+  <li>Quand <code>Ecc</code> atteint son minimum, coupe. Tu peux désactiver <code>PRO-G</code> en cliquant de nouveau dessus.</li>
+</ol>
+
+<figure>
+  <img src="assets/images/orbiter/quickstart-orbite.jpg" width="860" height="465" loading="lazy" alt="Le Delta-glider en orbite, au-dessus de la courbure bleue de la Terre.">
+  <figcaption>En orbite ! <span class="credit">Manuel officiel d'Orbiter 2024 (MIT).</span></figcaption>
+</figure>
+
+<div class="encadre">
+  <span class="titre">Comment savoir que c'est réussi ?</span>
+  Vise <code>ApA</code> et <code>PeA</code> à <b>200k</b>, <code>Ecc</code> proche de <b>0</b> et <code>Vel</code> vers <b>7800 m/s</b>. Sauvegarde cet instant avec <kbd>Ctrl</kbd>+<kbd>S</kbd>, puis passe en vue extérieure avec <kbd>F1</kbd> et profite du paysage.
+</div>
+
+<h3>16. Revenir sur Terre</h3>
+
+<ol class="etapes">
+  <li>Appuie sur <code>RET-G</code>, ou sur <kbd>]</kbd>, pour te retourner dos à ta trajectoire. Attends que l'attitude soit stable.</li>
+  <li>Allume les moteurs jusqu'à ce que <code>PeA</code> passe <b>sous 0</b>, bien en dessous de la surface, puis coupe.</li>
+  <li>Repasse en <b>prograde</b> avec <kbd>[</kbd>, et attends de perdre de l'altitude. L'atmosphère te freine ensuite fortement.</li>
+  <li>Quand les gouvernes répondent à nouveau, coupe le RCS. Vérifie que le sélecteur <code>AF Ctrl</code> est sur <b>ON</b>.</li>
+  <li>Tu seras probablement loin de Kennedy. Pour ce premier vol, pose-toi où tu trouves un coin sec.</li>
+</ol>
+
+<p class="note">Le manuel simplifie volontairement cette étape. Une rentrée trop plate te fait rebondir sur l'atmosphère, une trop raide te transforme en étoile filante. Viser une piste s'apprend plus tard.</p>
+
+<div class="bilan">
+  <span class="titre">&gt; CE QUE TU SAIS MAINTENANT</span>
+  <ul>
+    <li>Décoller, te poser et atteindre une orbite stable de 200 km.</li>
+    <li>Lire ApA, PeA et Ecc pendant une manœuvre.</li>
+    <li>Quitter l'orbite et retrouver le plancher des vaches.</li>
+  </ul>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="progresser">Partie V : comprendre et progresser</h2>
+
+<h3>17. Les orbites sans maths</h3>
+
+<p>Une orbite, c'est une chute permanente : tu tombes vers la Terre, mais tu vas si vite de côté que tu la rates en permanence.</p>
+
+<div class="schema">
+<svg viewBox="0 0 640 322" role="img" aria-label="Une poussée vers l'avant à gauche de l'orbite fait monter le côté opposé, à droite.">
+  <rect width="640" height="322" fill="#000018"/>
+  <circle cx="250" cy="150" r="85" fill="none" stroke="#9aa" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <ellipse cx="310" cy="150" rx="145" ry="132" fill="none" stroke="#00ff00" stroke-width="2.5"/>
+  <circle cx="250" cy="150" r="52" fill="#1b5fae"/>
+  <text x="250" y="155" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">Terre</text>
+  <circle cx="165" cy="150" r="6" fill="#ffff00"/>
+  <path d="M148 158 V192" stroke="#ff3300" stroke-width="3"/>
+  <path d="M141 188 L148 204 L155 188 Z" fill="#ff3300"/>
+  <circle cx="455" cy="150" r="6" fill="#00ff00"/>
+  <g font-family="Arial, sans-serif" font-size="13" fill="#fff">
+    <text x="12" y="136" font-weight="bold" fill="#ffff00">1. Tu pousses ici</text>
+    <text x="12" y="154">vers l'avant</text>
+    <text x="12" y="172">(prograde)</text>
+    <text x="468" y="136" font-weight="bold" fill="#00ff00">2. L'orbite monte ici,</text>
+    <text x="468" y="154">à l'opposé</text>
+    <text x="468" y="172">(apoapside)</text>
+    <text x="320" y="310" text-anchor="middle" fill="#ccc">Pointillés : orbite de départ. Vert : orbite après la poussée.</text>
+  </g>
+</svg>
+<p class="legende">Le point où tu allumes le moteur reste sur la nouvelle orbite : c'est le côté opposé qui change.</p>
+</div>
+
+<p>Tout le reste découle de cette règle du manuel :</p>
+
+<div class="tableau-wrap">
+<table class="tech">
+<caption>Changer la forme de ton orbite</caption>
+<tr><th>Tu veux</th><th>Attends d'être à</th><th>Pousse</th></tr>
+<tr><td>Monter le point le plus haut</td><td>Périapside (point bas)</td><td>Prograde</td></tr>
+<tr><td>Baisser le point le plus haut</td><td>Périapside (point bas)</td><td>Rétrograde</td></tr>
+<tr><td>Monter le point le plus bas</td><td>Apoapside (point haut)</td><td>Prograde</td></tr>
+<tr><td>Baisser le point le plus bas</td><td>Apoapside (point haut)</td><td>Rétrograde</td></tr>
+</table>
+</div>
+
+<p>Tu l'as déjà fait : au point haut, à 200 km, tu as poussé prograde pour remonter le point bas et obtenir un cercle.</p>
+
+<ul>
+  <li><b>Pourquoi partir vers l'est ?</b> Parce que tu récupères gratuitement la vitesse de rotation de la Terre. Une base proche de l'équateur en profite davantage.</li>
+  <li><b>Pourquoi monter avant d'accélérer ?</b> Pour quitter l'air dense avant que la vitesse ne cause trop de traînée et d'échauffement.</li>
+  <li><b>Prograde ou rétrograde ?</b> Le premier est le sens de ton déplacement, le second le sens opposé.</li>
+</ul>
+
+<h3>18. Premier rendez-vous : l'ISS</h3>
+
+<figure class="fig-droite">
+  <img src="assets/images/orbiter/commons-iss.jpg" width="640" height="341" loading="lazy" alt="La Station spatiale internationale au-dessus de la Terre, dans Orbiter.">
+  <figcaption>Ta prochaine destination. <span class="credit">Capture d'Orbiter 2016, Sbb1413 (MIT), via Wikimedia Commons.</span></figcaption>
+</figure>
+
+<p>Le scénario <code>Checklists\Mission 1 - DG to ISS</code> t'emmène de Kennedy à la station. Sa liste complète s'affiche en vol : <kbd>Alt</kbd>+<kbd>F1</kbd>, puis le bouton <b>Scenario</b>. Voici les grandes phases, à faire quand ton premier vol est acquis.</p>
+
+<p class="note">Le manuel appelle ce scénario « Checklists/DG to ISS », mais son nom réel dans le Launchpad est bien « Mission 1 - DG to ISS ».</p>
+
+<ol class="etapes" style="clear:both">
+  <li><b>Attendre la fenêtre de tir.</b> Départ à <code>MJD = 51983.6308</code>, affiché en haut à droite. Accélère le temps avec <kbd>T</kbd>, et reviens en temps réel avec <kbd>R</kbd> avant l'heure. Le plan de l'ISS, en jaune sur le MFD Map, doit passer sur ta base.</li>
+  <li><b>Monter.</b> Plein gaz, rotation à 150 m/s, montée à 10°, train rentré, puis cap au <b>140°</b> et tangage à <b>70°</b>. Vers <b>30 km</b>, active le RCS et redescends le nez vers 20°.</li>
+  <li><b>Couper.</b> Passe le MFD droit en Orbit et cible l'ISS (<kbd>Maj</kbd>+<kbd>T</kbd>, tape <code>ISS</code>, <kbd>Entrée</kbd>). Coupe quand <code>ApR</code> atteint <b>6.731M</b>, soit 360 km d'altitude.</li>
+  <li><b>Circulariser.</b> À l'apogée, passe en prograde et pousse jusqu'à ce que <code>Ecc</code> soit minimale et que <code>PeR</code> soit presque égal à <code>ApR</code>. La poussée est courte.</li>
+  <li><b>Aligner les plans.</b> Mode Align Planes, cible ISS. À l'approche du nœud, oriente-toi en <code>NML-</code> au nœud ascendant, en <code>NML+</code> au nœud descendant. Pousse quand <code>[BURN]</code> apparaît, pendant la durée <code>BT</code>. Vise <code>RInc</code> sous 0,5° environ, et recommence au nœud suivant si besoin.</li>
+  <li><b>Se synchroniser.</b> Mode Sync Orbit, cible ISS, référence <i>Intersect 1</i> ou <i>2</i> (<kbd>Maj</kbd>+<kbd>M</kbd>). En prograde, pousse jusqu'à ce que <code>Sh-ToR(0)</code> égale <code>Tg-ToR(1)</code> : tu croiseras l'ISS au passage suivant.</li>
+  <li><b>Approcher.</b> Mode COM/NAV : NAV1 sur <b>131.30 MHz</b> (transpondeur de l'ISS), NAV2 sur <b>137.40 MHz</b> (port d'amarrage 1). Mode Docking sur NAV1, copié sur le HUD avec <kbd>Maj</kbd>+<kbd>H</kbd>. Annule la vitesse relative, puis approche à moins de 5 km.</li>
+  <li><b>Amarrer.</b> Bascule le MFD sur NAV2, rejoins le rectangle le plus éloigné de la station, puis aligne l'axe (×), le roulis (▲ à 12 h) et la position (+). Ouvre le nez avec <kbd>K</kbd>. Approche avec le RCS en mode linéaire (<kbd class="num">/</kbd>, puis <kbd class="num">6</kbd>/<kbd class="num">9</kbd>). <b>Vitesse finale sous 0,1 m/s.</b> L'indicateur <code>DOCK</code> confirme l'amarrage.</li>
+</ol>
+
+<div class="galerie">
+  <figure>
+    <a class="agrandir" href="assets/images/orbiter/mfd-amarrage.jpg"><img src="assets/images/orbiter/mfd-amarrage.jpg" width="760" height="405" loading="lazy" alt="MFD Docking annoté avec le réticule de visée, l'indicateur de roulis et les barres de distance et de vitesse."></a>
+    <figcaption>MFD <b>Docking</b>, annoté. <span class="credit">Manuel officiel (MIT).</span></figcaption>
+  </figure>
+  <figure>
+    <a class="agrandir" href="assets/images/orbiter/glass-cockpit.jpg"><img src="assets/images/orbiter/glass-cockpit.jpg" width="860" height="518" loading="lazy" alt="Glass cockpit annoté : vitesse, cap, altitude, échelle de tangage, marqueur de trajectoire et commandes RCS."></a>
+    <figcaption>Le <b>glass cockpit</b>, annoté. <span class="credit">Manuel officiel (MIT).</span></figcaption>
+  </figure>
+</div>
+
+<p>Pour te détacher ensuite : <kbd>Ctrl</kbd>+<kbd>D</kbd>.</p>
+
+<div class="encadre">
+  <span class="titre">Regarde d'abord faire</span>
+  Le scénario <code>Tutorials\DG-ISS Sync Dock</code> rejoue une approche et un amarrage à l'ISS. Tel qu'enregistré, il dure 36 minutes de temps réel pour 6,5 heures de temps simulé. Il cite le chapitre 5 de <i>Go Play In Space</i>, un guide gratuit de la communauté.
+</div>
+
+<h3>19. Et après ?</h3>
+
+<figure class="fig-droite">
+  <img src="assets/images/orbiter/delta-glider.jpg" width="620" height="366" loading="lazy" alt="Le Delta-glider rouge et blanc survole la Terre.">
+  <figcaption>Le Delta-glider. Modèle de Roger « Frying Tiger » Long. <span class="credit">Manuel officiel d'Orbiter 2024 (MIT).</span></figcaption>
+</figure>
+
+<p><b>Un parcours conseillé</b> (ordre personnel, scénarios présents dans la version 2024) :</p>
+<ol>
+  <li><code>2024 Edition\# Welcome to Orbiter 2024</code>, pour le spectacle ;</li>
+  <li><code>Checklists\Quickstart</code>, jusqu'à le faire sans lire ;</li>
+  <li><code>Tutorials\ADI training</code>, puis <code>Tutorials\DG-ISS Sync Dock</code> ;</li>
+  <li><code>Checklists\Mission 1 - DG to ISS</code>, puis <code>Mission 2 - ISS to Mir</code> et <code>Mission 3 - Deorbit</code>, qui ramène à Kennedy ;</li>
+  <li><code>Tutorials\DG to the moon</code> ;</li>
+  <li><code>Challenges</code> : quatre défis notés, du lancement économe à la rentrée avec très peu de carburant.</li>
+</ol>
+
+<p><b>Les vaisseaux fournis :</b></p>
+<div class="tableau-wrap" style="clear:both">
+<table class="tech">
+<caption>Quelques engins de la version de base</caption>
+<tr><th>Engin</th><th>En bref</th><th>Niveau (avis personnel)</th></tr>
+<tr><td><b>Delta-glider</b> et <b>DG-S</b></td><td>Avion spatial fictif ; le DG-S ajoute des statoréacteurs supersoniques</td><td class="ok">Débutant</td></tr>
+<tr><td><b>Shuttle-A</b></td><td>Cargo fictif à 6 conteneurs, conçu pour la faible gravité et la faible pression</td><td class="part">Intermédiaire</td></tr>
+<tr><td><b>Shuttle PB</b></td><td>Petit vaisseau monoplace très agile, sans gouvernes aérodynamiques actives</td><td class="part">Intermédiaire</td></tr>
+<tr><td><b>Space Shuttle Atlantis</b></td><td>Recréation d'un véhicule réel ; un autopilote d'ascension est présenté dans <code>2024 Edition</code></td><td class="ko">Avancé</td></tr>
+<tr><td><b>Dragonfly</b></td><td>Remorqueur orbital, sans moteurs principaux dédiés, inadapté à la rentrée et à l'atterrissage</td><td class="ko">Avancé</td></tr>
+</table>
+</div>
+
+<p><b>Les extensions :</b> le manuel décrit le noyau d'Orbiter comme un squelette que la communauté enrichit de vaisseaux et de planètes. Le <a href="https://www.orbiter-forum.com">forum Orbiter</a> est le bon point de départ. Prends d'abord en main la version de base.</p>
+
+<p><b>Les textures haute résolution :</b> des packs existent pour Mercure, la Terre, la Lune, Mars, Titan et de petits corps. Prévois jusqu'à 80 Go d'espace disque. Le manuel les référence sur <a href="http://orbit.medphys.ucl.ac.uk/mirrors/orbiter_radio/tex_mirror.html">cette page</a>, qui n'a pas répondu à un test automatisé le 08/11/2026.</p>
+
+<div class="galerie">
+  <figure>
+    <img src="assets/images/orbiter/commons-terre.jpg" width="640" height="341" loading="lazy" alt="La Terre vue de l'espace dans Orbiter.">
+    <figcaption>La Terre. <span class="credit">Capture d'Orbiter 2016, Sbb1413 (MIT).</span></figcaption>
+  </figure>
+  <figure>
+    <img src="assets/images/orbiter/commons-lune.jpg" width="640" height="341" loading="lazy" alt="La Lune vue de l'espace dans Orbiter.">
+    <figcaption>La Lune. <span class="credit">Capture d'Orbiter 2016, Sbb1413 (MIT).</span></figcaption>
+  </figure>
+  <figure>
+    <img src="assets/images/orbiter/commons-saturne.jpg" width="640" height="341" loading="lazy" alt="Saturne et ses anneaux dans Orbiter.">
+    <figcaption>Saturne. <span class="credit">Capture d'Orbiter 2016, Sbb1413 (MIT).</span></figcaption>
+  </figure>
+  <figure>
+    <img src="assets/images/orbiter/commons-cockpit-venus.jpg" width="640" height="341" loading="lazy" alt="Cockpit virtuel du Delta-glider autour de Vénus.">
+    <figcaption>Cockpit du DG autour de Vénus. <span class="credit">Capture d'Orbiter 2016, Sbb1413 (MIT).</span></figcaption>
+  </figure>
+</div>
+
+<div class="bilan">
+  <span class="titre">&gt; CE QUE TU SAIS MAINTENANT</span>
+  <ul>
+    <li>Où pousser pour changer une orbite.</li>
+    <li>Les grandes phases d'un rendez-vous et d'un amarrage.</li>
+    <li>Quoi essayer ensuite.</li>
+  </ul>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="annexes">Partie VI : annexes</h2>
+
+<h3 id="erreurs">20. Les erreurs de débutant</h3>
+
+<div class="tableau-wrap">
+<table class="tech">
+<caption>Symptôme, cause et solution</caption>
+<tr><th>Ce qui t'arrive</th><th>Pourquoi</th><th>Que faire</th></tr>
+<tr><td>Le vaisseau sort de piste au décollage</td><td>Un seul curseur de moteur poussé</td><td>Clique <b>entre</b> les deux curseurs <i>Main</i></td></tr>
+<tr><td>Le nez ne monte plus vers 40 km</td><td>L'air devient trop rare pour les gouvernes</td><td>Normal : active le RCS (<kbd>Ctrl</kbd>+<kbd class="num">/</kbd>)</td></tr>
+<tr><td>Le vaisseau tourne sans s'arrêter</td><td>Dans le vide, rien ne freine la rotation</td><td><kbd class="num">5</kbd> (killrot)</td></tr>
+<tr><td>L'ellipse passe sous la surface après la coupure</td><td>Tu es encore en vol suborbital</td><td>Normal : il reste la poussée à l'apoapside</td></tr>
+<tr><td>Le RCS rotation déplace le vaisseau au lieu de le tourner</td><td>Il est en mode linéaire</td><td><kbd class="num">/</kbd> pour repasser en rotation</td></tr>
+<tr><td>Le pilote auto se comporte mal</td><td>Temps trop accéléré</td><td><kbd>R</kbd>, pas plus de ×10 d'après l'OrbiterWiki</td></tr>
+<tr><td>Un raccourci clavier ne fait rien</td><td>Clavier non QWERTY, ou fenêtre sans le focus</td><td>Voir le <a href="#aide-memoire">tableau AZERTY</a> au-dessus de l'aide-mémoire, ou clique sur le bouton du cockpit</td></tr>
+</table>
+</div>
+
+<h3 id="depannage">21. Dépannage</h3>
+
+<div class="tableau-wrap">
+<table class="tech">
+<caption>Problèmes techniques</caption>
+<tr><th>Problème</th><th>Solution</th><th>Origine</th></tr>
+<tr><td>Aucun scénario dans l'onglet, ou planètes toutes blanches</td><td>L'archive a mal été décompressée. Vérifie la présence de <code>Config</code>, <code>Meshes</code>, <code>Scenarios</code> et <code>Textures</code>, et recommence si besoin</td><td>Manuel</td></tr>
+<tr><td>Périphérique 3D ou résolutions absents</td><td>Coche <b>Always enumerate devices</b> dans l'onglet Video</td><td>Manuel</td></tr>
+<tr><td>Écran qui clignote en blanc en plein écran</td><td>Coche <b>Disable hardware pageflip</b></td><td>Manuel</td></tr>
+<tr><td>Images très saccadées</td><td>Évite les périphériques logiciels, réduis la fenêtre et baisse les effets visuels dans <i>Options</i></td><td>Manuel</td></tr>
+<tr><td>Fichier DLL manquant au lancement</td><td>Installe le <i>Microsoft Visual C++ 2015-2022 Redistributable</i></td><td>Note interne du manuel ; piste non testée</td></tr>
+<tr><td>Problème d'affichage sur puce Intel Iris Xe</td><td>La version intègre D3D9on12 pour ces puces : essaie <code>Orbiter_ng.exe</code> avec D3D9</td><td>Notes de nouveautés ; piste non testée</td></tr>
+</table>
+</div>
+
+<h3>22. Questions fréquentes</h3>
+
+<p><b>Comment quitter et reprendre plus tard ?</b> <kbd>Ctrl</kbd>+<kbd>Q</kbd> revient au Launchpad. Le scénario <code>(Current state)</code> reprend ta dernière situation. <b>Save current...</b> en fait une sauvegarde durable.</p>
+<p><b>Un joystick est-il indispensable ?</b> Non, il est facultatif.</p>
+<p><b>Puis-je démarrer en pause ?</b> Oui : coche <b>Start paused</b> dans le Launchpad, puis reprends avec <kbd>Ctrl</kbd>+<kbd>P</kbd>.</p>
+<p><b>Comment désinstaller Orbiter ?</b> Supprime simplement son dossier.</p>
+<p><b>Où trouver de l'aide ?</b> <kbd>Alt</kbd>+<kbd>F1</kbd> en jeu, le manuel <code>Doc\Orbiter User Manual.pdf</code> dans ton installation, puis le <a href="https://www.orbiter-forum.com">forum Orbiter</a>.</p>
+
+<h3>23. Petit lexique</h3>
+
+<div class="tableau-wrap">
+<table class="tech">
+<caption>Les mots à connaître</caption>
+<tr><th>Terme</th><th>Sens</th></tr>
+<tr><td><b>Apoapside</b> (apogée autour de la Terre)</td><td>Point le plus haut de l'orbite ; la vitesse y est la plus faible</td></tr>
+<tr><td><b>Périapside</b> (périgée autour de la Terre)</td><td>Point le plus bas de l'orbite ; la vitesse y est la plus élevée</td></tr>
+<tr><td><b>Excentricité</b> (<code>Ecc</code>)</td><td>Forme de l'orbite : 0 pour un cercle, entre 0 et 1 pour une ellipse</td></tr>
+<tr><td><b>Prograde</b> / <b>rétrograde</b></td><td>Dans le sens du déplacement orbital / dans le sens opposé</td></tr>
+<tr><td><b>Suborbital</b></td><td>Trajectoire qui retombe sur la planète</td></tr>
+<tr><td><b>HUD</b></td><td>Affichage tête haute, projeté dans le regard du pilote</td></tr>
+<tr><td><b>MFD</b></td><td>Écran multifonction du tableau de bord</td></tr>
+<tr><td><b>RCS</b></td><td>Petits propulseurs qui orientent ou déplacent le vaisseau</td></tr>
+<tr><td><b>Killrot</b></td><td>Pilote auto qui annule toute rotation</td></tr>
+<tr><td><b>Delta-v</b></td><td>Changement de vitesse obtenu avec les moteurs</td></tr>
+<tr><td><b>MJD</b></td><td><i>Modified Julian Date</i>, l'horloge universelle d'Orbiter</td></tr>
+<tr><td><b>SLF</b> / <b>KSC</b></td><td>Shuttle Landing Facility / Kennedy Space Center</td></tr>
+</table>
+</div>
+
+<h3 id="sources">24. Sources et licences</h3>
+
+<div class="sources">
+  <b>Sources principales (consultées le 08/11/2026) :</b>
+  <ul>
+    <li><a href="https://github.com/orbitersim/orbiter/tree/2024/Doc/Orbiter%20User%20Manual">Manuel officiel d'Orbiter, sources au tag 2024</a> : Introduction, Installation, Quickstart, Launchpad, User interface, Cockpit, MFD, Basic flight, Checklists, Spacecraft, Glossary, What is new</li>
+    <li><a href="https://github.com/orbitersim/orbiter/releases/tag/2024">Sortie 2024 sur GitHub</a> : date, archives et notes de version</li>
+    <li><a href="https://github.com/orbitersim/orbiter/tree/2024/Scenarios">Dossier des scénarios au tag 2024</a></li>
+    <li><a href="https://github.com/orbitersim/orbiter">Dépôt officiel d'Orbiter</a> : licences MIT et LGPL</li>
+  </ul>
+  <b>Sources secondaires :</b>
+  <ul>
+    <li><a href="https://www.orbiterwiki.org/wiki/Your_first_flight">OrbiterWiki, « Your first flight »</a> : limite de ×10 pour les pilotes automatiques. Ce tutoriel vise une ApA d'environ 500 km ; ce guide suit les 200 km du manuel.</li>
+    <li><a href="https://www.orbiterwiki.org/wiki/Go_Play_In_Space">OrbiterWiki, « Go Play In Space »</a> : guide communautaire</li>
+    <li><a href="https://en.wikipedia.org/wiki/Orbiter_(simulator)">Wikipédia (en), « Orbiter (simulator) »</a> : complément général</li>
+  </ul>
+  <b>Images :</b>
+  <ul>
+    <li>Captures et schémas du manuel : dépôt <a href="https://github.com/orbitersim/orbiter/tree/2024/Doc/Orbiter%20User%20Manual/Images">Doc/Orbiter User Manual/Images</a> au tag 2024, licence MIT, redimensionnés.</li>
+    <li>Captures d'Orbiter 2016 par <a href="https://commons.wikimedia.org/wiki/User:Sbb1413">Sbb1413</a>, licence MIT, redimensionnées : <a href="https://commons.wikimedia.org/wiki/File:ISS_in_Orbiter_2016_(20_July_2024).png">ISS</a>, <a href="https://commons.wikimedia.org/wiki/File:Earth_in_Orbiter_2016_(20_July_2024).png">Terre</a>, <a href="https://commons.wikimedia.org/wiki/File:Moon_in_Orbiter_2016_(20_July_2024).png">Lune</a>, <a href="https://commons.wikimedia.org/wiki/File:Saturn_in_Orbiter_2016_(20_July_2024).png">Saturne</a>, <a href="https://commons.wikimedia.org/wiki/File:Cockpit_of_the_Delta_Glider_in_Orbiter_2016_(20_July_2024).png">cockpit</a>.</li>
+    <li>Schémas de principe : créés pour ce guide.</li>
+  </ul>
+</div>
+
+<p><b>Avis de licence d'Orbiter, reproduit comme l'exige la licence MIT :</b></p>
+<div class="licence">MIT License
+
+Copyright (c) 2000-2021 Martin Schweiger
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</div>
+
+<p class="note">Ce guide est une page personnelle, sans lien officiel avec le projet Orbiter. Bon vol !</p>
+
+</div><!-- /contenu -->
+
+<div class="pied">
+  Guide Orbiter 2024 — le guide du débutant<br>
+  <span class="maj">Dernière vérification : 8 novembre 2026</span> — 100 % rétro, 0 % cookie<br>
+  Images : manuel officiel d'Orbiter (MIT) et Sbb1413 via Wikimedia Commons (MIT)<br>
+  <a href="index.html">Accueil du site</a> · <a href="conquete-spatiale/index.html">NEW HORIZON</a> · <a href="#sources">Sources</a>
+</div>
+
+</div><!-- /page -->
+<script>
+document.getElementById('imprimer-memo').addEventListener('click', function () {
+  document.body.classList.add('impression-memo');
+  window.print();
+  document.body.classList.remove('impression-memo');
+});
+</script>
+<script src="scripts/visitor-counter.js"></script>
+</body>
+</html>

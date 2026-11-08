@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Guide Orbiter 2024 : complément de conquete-spatiale/style.css.
+   Touches clavier, étapes numérotées et aide-mémoire imprimable.
+   ========================================================================== */
+
+h2, h3 { scroll-margin-top: 8px; }
+
+/* Bandeau : le sous-titre reste lisible sur le fond étoilé */
+.bandeau .version {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 1px 8px;
+  font: bold 11px "Courier New", monospace;
+  color: var(--vert-crt);
+  background: #000;
+  border: 1px solid var(--vert-crt);
+}
+
+/* Touches clavier, façon Windows 98 */
+kbd {
+  display: inline-block;
+  min-width: 1.15em;
+  margin: 0 2px 1px 1px;
+  padding: 0 4px;
+  font: bold 11px/1.5 "Courier New", monospace;
+  text-align: center;
+  white-space: nowrap;
+  color: #000;
+  background: #e8e8e8;
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  box-shadow: 1px 1px 0 #000;
+}
+kbd.num { background: #ffffcc; }
+
+/* Étapes numérotées */
+ol.etapes {
+  counter-reset: etape;
+  list-style: none;
+  margin: 0.8em 0 1.2em 0;
+  padding: 0;
+}
+ol.etapes > li {
+  counter-increment: etape;
+  position: relative;
+  margin: 0 0 6px 0;
+  padding: 6px 8px 6px 40px;
+  background: #f2f2f2;
+  border: 1px solid #999;
+  border-left: 4px solid #000066;
+}
+ol.etapes > li::before {
+  content: counter(etape);
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  width: 24px;
+  font: bold 13px/20px "Courier New", monospace;
+  text-align: center;
+  color: var(--vert-crt);
+  background: #000;
+}
+
+/* Bilan de fin de partie */
+.bilan {
+  margin: 1.2em 0 2em 0;
+  padding: 8px 12px;
+  color: var(--vert-crt);
+  background: #000;
+  border: 3px double var(--vert-crt);
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+}
+.bilan .titre { display: block; margin-bottom: 4px; font-weight: bold; color: var(--jaune); }
+.bilan ul { margin: 0; padding-left: 18px; }
+
+/* Provenance des informations */
+.preuve { font-size: 11px; color: #555; font-style: italic; }
+
+/* Légende numérotée des schémas */
+.schema ol.legende-num {
+  margin: 8px 0 0 0;
+  padding: 0 10px 4px 34px;
+  font-size: 12px;
+  text-align: left;
+  color: #fff;
+}
+
+/* Images annotées : la miniature ouvre l'original */
+figure a.agrandir { display: block; }
+figure a.agrandir:hover { background: none; }
+
+/* Aide-mémoire */
+.memo { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+.memo table.tech { flex: 1 1 280px; margin: 0; width: auto; min-width: 0; }
+
+.bouton-imprimer {
+  padding: 3px 12px;
+  font: bold 12px Arial, sans-serif;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+}
+.bouton-imprimer:active { border-color: #808080 #fff #fff #808080; }
+
+.licence {
+  max-height: 180px;
+  overflow: auto;
+  padding: 8px;
+  font: 11px/1.4 "Courier New", monospace;
+  white-space: pre-wrap;
+  background: #fff;
+  border: 2px inset #c0c0c0;
+}
+
+@media (max-width: 620px) {
+  ol.etapes > li { padding-left: 36px; }
+  .memo table.tech { flex-basis: 100%; }
+}
+
+/* Impression : bouton « Imprimer l'aide-mémoire » */
+@media print {
+  body.impression-memo { background: #fff; padding: 0; }
+  body.impression-memo .page { margin: 0; border: 0; box-shadow: none; max-width: none; background: #fff; }
+  body.impression-memo .page > *:not(.contenu),
+  body.impression-memo .contenu > *:not(#aide-memoire),
+  body.impression-memo .bouton-imprimer { display: none; }
+  body.impression-memo .contenu { margin: 0; padding: 0; border: 0; box-shadow: none; }
+  body.impression-memo table.tech { break-inside: avoid; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
