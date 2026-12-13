@@ -117,6 +117,8 @@ jobs:
             # La page oranges est supprimée du site : on retire aussi les copies
             # laissées dans le docroot par les déploiements précédents.
             sudo rm -f orange-disease.html scripts/orange-disease.js scripts/orange-disease-lock.js styles/orange-disease.css
+            # Ancien nom du dossier exposition-interdit-au-public.
+            sudo rm -rf /var/www/html/exposition-massillon
 
             sudo rm -rf server
             sudo chown -R apache:apache /var/www/html
